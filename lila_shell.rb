@@ -35,7 +35,6 @@ class App < Roda
   plugin :forme_route_csrf
   plugin :symbol_views
   plugin :message_bus, :message_bus=>MESSAGE_BUS
-  plugin :request_aref, :raise
   plugin :public
   plugin :disallow_multipart_parsing
   plugin :typecast_params_sized_integers, :sizes=>[64], :default_size=>64
