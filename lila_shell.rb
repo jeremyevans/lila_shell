@@ -31,7 +31,7 @@ class App < Roda
   MESSAGE_BUS.configure(:backend=>:memory)
 
   plugin :direct_call
-  plugin :render, :escape=>true, :template_opts=>{:chain_appends=>true, :freeze=>true, :skip_compiled_encoding_detection=>true, scope_class: self, default_fixed_locals: '()', extract_fixed_locals: true}
+  plugin :render, :escape=>true, :template_opts=>{:chain_appends=>true, :freeze=>true, :skip_compiled_encoding_detection=>true, scope_class: self, default_fixed_locals: '()', extract_fixed_locals: true}, assume_fixed_locals: true
   plugin :forme_route_csrf
   plugin :symbol_views
   plugin :message_bus, :message_bus=>MESSAGE_BUS
